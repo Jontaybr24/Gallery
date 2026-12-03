@@ -48,7 +48,7 @@ function fieldRow({ name, label, type = 'text', value = '', required = false, ma
   if (type === 'textarea') control = h('textarea', { ...common, rows: 4, maxlength: maxLength });
   else if (type === 'select') control = h('select', common, options.map((o) => h('option', { value: o.value }, o.label)));
   else control = h('input', { ...common, type: 'text', maxlength: maxLength, autocomplete: 'off' });
-  control.value = value;
+  if (value !== '') control.value = value; // '' on a select would leave it with nothing chosen
   return h('div', { class: 'field' }, h('label', { class: 'field-label', for: id }, label), control);
 }
 
