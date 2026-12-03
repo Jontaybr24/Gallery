@@ -16,6 +16,9 @@ npm run dev              # restarts when a file changes; http://localhost:3002
 
 `npm start` runs the same server without the file watcher. `npm test` runs the tests.
 
+`npm run dev` needs the `.env` file to exist: Node's file watcher stops with an `ENOENT` error when a file named
+by `--env-file-if-exists` is missing. Without a `.env`, put the settings in the environment and use `npm start`.
+
 | Setting | Default | Meaning |
 |---|---|---|
 | `MASTER_PASSWORD` | none, required | The owner's password. The server refuses to start without it. |
