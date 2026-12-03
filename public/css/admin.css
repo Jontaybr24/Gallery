@@ -1,0 +1,67 @@
+/* Editing controls. Only the signed-in owner ever downloads this file (and the scripts that use it). */
+body:not(.editing) .editing-only { display: none !important; }
+
+/* Small control strip floating over a card or photo */
+.tile-tools {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  max-width: calc(100% - 0.8rem);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.album-card:hover .tile-tools, .photo-tile:hover .tile-tools, .tile-tools:focus-within { opacity: 1; }
+@media (hover: none) { .tile-tools { opacity: 1; } }
+.tile-tools .icon-btn { width: 2rem; height: 2rem; }
+
+/* Drag to reorder */
+body.editing [draggable="true"] { cursor: grab; }
+.dragging { opacity: 0.4; }
+
+/* Dropping files onto an album page */
+body.drop-active::after {
+  content: "Drop photos to add them to this album";
+  position: fixed;
+  inset: 1rem;
+  z-index: 250;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius);
+  background: var(--scrim);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  pointer-events: none;
+}
+
+/* Upload progress list */
+.upload-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  width: min(24rem, calc(100vw - 2rem));
+  max-height: 55vh;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  box-shadow: 0 16px 40px var(--shadow);
+}
+.upload-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); }
+.upload-title { font-size: 0.9rem; font-weight: 600; }
+.upload-list { margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.upload-row { display: grid; gap: 0.2rem; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+.upload-row:last-child { border-bottom: 0; }
+.upload-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.upload-status { color: var(--text-muted); }
+.upload-row.is-error .upload-status { color: var(--danger); }
+.upload-row.is-done .upload-status { color: var(--accent); }
+.upload-bar { height: 4px; overflow: hidden; border-radius: 2px; background: var(--border); }
+.upload-bar > span { display: block; width: 100%; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform 0.15s; }

@@ -1,0 +1,35 @@
+/* Every color and font in the gallery comes from the variables below.
+   Change them here to retheme the whole site; no other file contains a color value. */
+:root {
+  color-scheme: dark;
+
+  /* Main palette */
+  --bg: #140d1f;
+  --surface: #1f1530;
+  --surface-raised: #2a1d40;
+  --accent: #a678ff;
+  --accent-strong: #8b5cf6;
+  --text: #ece6f7;
+  --text-muted: #a99cc0;
+  --border: #3a2a55;
+
+  /* Colors with one specific job */
+  --on-accent: #140d1f;               /* text on an accent-colored button */
+  --danger: #ff7a9a;
+  --viewer-bg: #000000;               /* behind the full-screen photo */
+  --viewer-text: #ece6f7;
+  --viewer-muted: #a99cc0;
+  --tool-bg: rgb(20 13 31 / 0.78);    /* small controls floating over photos */
+  --scrim: rgb(10 5 18 / 0.72);       /* dims the page behind a dialog */
+  --shadow: rgb(0 0 0 / 0.45);
+
+  /* Type */
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Shape and spacing */
+  --radius: 12px;
+  --radius-small: 6px;
+  --gap: 12px;
+  --page-pad: clamp(1rem, 4vw, 3rem);
+}

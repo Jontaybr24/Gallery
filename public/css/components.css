@@ -1,0 +1,155 @@
+/* Components: buttons, album cards, photo tiles, viewer controls, forms, dialogs, toasts. Colors come from theme.css. */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.btn:hover { border-color: var(--accent); background: var(--surface-raised); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.btn-primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.btn-primary:hover { border-color: var(--accent-strong); background: var(--accent-strong); color: var(--text); }
+.btn-ghost { border-color: transparent; color: var(--text-muted); }
+.btn-ghost:hover { color: var(--text); }
+.btn-ghost[aria-pressed="true"] { color: var(--accent); }
+.btn-danger { border-color: var(--border); color: var(--danger); }
+.btn-danger:hover { border-color: var(--danger); background: transparent; }
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tool-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.icon-btn:hover { background: var(--accent-strong); }
+.icon-btn[aria-pressed="true"] { color: var(--accent); }
+.icon-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* Album cards: large cover, title below */
+.album-card { position: relative; }
+.album-link { display: block; text-decoration: none; }
+.album-cover {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.album-cover img { width: 100%; height: 100%; object-fit: cover; }
+.album-cover-empty { width: 100%; height: 100%; background: linear-gradient(135deg, var(--surface-raised), var(--surface)); }
+.album-link:hover .album-cover, .album-link:focus-visible .album-cover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px var(--shadow);
+}
+.album-title { margin: 0.75rem 0 0; font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; line-height: 1.25; }
+.album-count { margin: 0.1rem 0 0; color: var(--text-muted); font-size: 0.85rem; }
+
+/* Photo tiles */
+.photo-tile { position: relative; margin: 0 0 var(--gap); break-inside: avoid; }
+.photo-link { display: block; overflow: hidden; border-radius: var(--radius-small); background: var(--surface); }
+.photo-link img { width: 100%; height: auto; transition: opacity 0.2s, transform 0.3s; }
+.photo-link:hover img { opacity: 0.88; transform: scale(1.02); }
+
+/* Viewer pieces */
+.viewer-count { color: var(--viewer-muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.viewer-img { transition: opacity 0.2s; }
+.viewer-img.is-loading { opacity: 0.8; }
+.viewer-caption { margin: 0; white-space: pre-line; }
+.viewer-exif, .viewer-date { margin: 0; color: var(--viewer-muted); font-size: 0.85rem; }
+.viewer-extra { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 0.5rem; }
+
+/* Messages and empty states */
+.status-line, .empty { color: var(--text-muted); padding: 2rem 0; }
+.message { padding: 3rem 0; max-width: 32rem; }
+.message-title { margin: 0 0 0.5rem; font-family: var(--font-display); font-weight: 400; font-size: 2rem; }
+.message-text { margin: 0 0 1.25rem; color: var(--text-muted); }
+
+/* Forms, panels and dialogs */
+.card-panel {
+  width: min(24rem, 100%);
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 20px 50px var(--shadow);
+}
+.panel-title { margin: 0 0 1.25rem; font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; }
+.stack { display: flex; flex-direction: column; gap: 1rem; }
+.field { display: flex; flex-direction: column; gap: 0.35rem; }
+.field-label { color: var(--text-muted); font-size: 0.85rem; }
+.field input, .field textarea, .field select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.field textarea { resize: vertical; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.form-error { margin: 0; color: var(--danger); font-size: 0.9rem; }
+
+dialog.modal {
+  width: min(30rem, calc(100vw - 2rem));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: 0 24px 60px var(--shadow);
+}
+dialog.modal::backdrop { background: var(--scrim); }
+.modal-body { display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem; }
+.modal-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; }
+.modal-text { margin: 0; color: var(--text-muted); }
+.modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+/* Toasts */
+.toasts {
+  position: fixed;
+  inset: auto 0 1rem 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+.toast {
+  max-width: min(32rem, calc(100vw - 2rem));
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--surface-raised);
+  box-shadow: 0 8px 24px var(--shadow);
+  font-size: 0.9rem;
+}
+.toast-error { border-color: var(--danger); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
