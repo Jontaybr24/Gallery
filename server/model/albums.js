@@ -33,6 +33,7 @@ function createAlbum(db, { title, description }, now = new Date()) {
     description,
     coverPhotoId: null,
     createdAt: now.toISOString(),
+    hidden: true,
     photoIds: [],
   };
   db.albums.push(album);
@@ -47,6 +48,7 @@ function updateAlbum(db, id, patch) {
     album.slug = uniqueSlug(patch.title, db.albums, album.id);
   }
   if (patch.description !== undefined) album.description = patch.description;
+  if (patch.hidden !== undefined) album.hidden = patch.hidden;
   if (patch.coverPhotoId !== undefined) {
     if (patch.coverPhotoId !== null && !album.photoIds.includes(patch.coverPhotoId)) {
       throw new HttpError(400, 'The cover photo must be in this album');

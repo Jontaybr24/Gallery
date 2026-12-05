@@ -10,6 +10,9 @@ const PATHS = {
   earlier: 'M15 5l-7 7 7 7',
   later: 'M9 5l7 7-7 7',
   download: 'M12 4v11M7 11l5 5 5-5M5 20h14',
+  show: 'M12 4c-7 0-12 8-12 8s5 8 12 8 12-8 12-8-5-8-12-8zm0 14a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-10a4 4 0 1 0 .001 8.001A4 4 0 0 0 12 8z',
+  hide: 'M15 18l-.722-3.25M2 8a10.645 10.645 0 0 0 20 0M20 15l-1.726-2.05M4 15l1.726-2.05M9 18l.722-3.25',
+
 };
 
 export const adminIcon = (name, size) => svgIcon(PATHS[name], size);

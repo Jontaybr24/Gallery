@@ -32,6 +32,7 @@ function parseAlbumCreate(body) {
 function parseAlbumPatch(body) {
   const patch = {};
   if (body.title !== undefined) patch.title = cleanText(body.title, 'Title', { max: TITLE_MAX, required: true });
+  if (body.hidden !== undefined) patch.hidden = !!body.hidden;
   if (body.description !== undefined) patch.description = cleanText(body.description, 'Description', { max: DESCRIPTION_MAX, multiline: true });
   if (body.coverPhotoId !== undefined) patch.coverPhotoId = body.coverPhotoId === null ? null : parseId(body.coverPhotoId, 'coverPhotoId');
   if (Object.keys(patch).length === 0) throw bad('Nothing to update');

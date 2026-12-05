@@ -10,7 +10,7 @@ export function parseLocation({ pathname, search } = location) {
   const match = /^\/album\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(path);
   if (!match) return { name: 'notfound' };
   const photo = new URLSearchParams(search).get('photo');
-  return { name: 'album', slug: match[1], photo: /^[0-9a-f]{24}$/.test(photo || '') ? photo : null };
+  return { name: 'album', slug: match[1], photo: /^[0-9a-f]{24}$/.test(photo || '') ? photo : null};
 }
 
 export const albumUrl = (slug, photoId) => `/album/${slug}${photoId ? `?photo=${photoId}` : ''}`;

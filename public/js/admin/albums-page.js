@@ -6,7 +6,7 @@ import { toast } from '../lib/toast.js';
 import { iconButton } from '../lib/icons.js';
 import { adminIcon } from './icons.js';
 import { makeReorderable } from './reorder.js';
-import { createAlbum, editAlbum, deleteAlbum } from './album-actions.js';
+import { createAlbum, editAlbum, hideAlbum, showAlbum, deleteAlbum } from './album-actions.js';
 
 async function saveOrder(app, ids) {
   try {
@@ -35,6 +35,7 @@ export function setupAlbumsPage(app) {
       card.append(h('div', { class: 'tile-tools editing-only' },
         iconButton(adminIcon('earlier', 16), 'Move earlier', () => reorder.move(card, -1)),
         iconButton(adminIcon('later', 16), 'Move later', () => reorder.move(card, 1)),
+        album.hidden ? iconButton(adminIcon('show', 16), 'Hide album', () => showAlbum(app, album)) : iconButton(adminIcon('hide', 16), 'Show album', () => hideAlbum(app, album)),
         iconButton(adminIcon('edit', 16), 'Edit album', () => editAlbum(app, album)),
         iconButton(adminIcon('trash', 16), 'Delete album', () => deleteAlbum(app, album))));
     }

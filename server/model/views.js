@@ -27,6 +27,7 @@ function albumSummary(db, album) {
     id: album.id,
     slug: album.slug,
     title: album.title,
+    hidden: album.hidden,
     description: album.description,
     coverPhotoId: cover ? cover.id : null,
     coverThumb: cover ? mediaUrl(cover.files.thumb) : null,

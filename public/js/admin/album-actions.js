@@ -34,6 +34,18 @@ export async function editAlbum(app, album) {
   else app.refresh();
 }
 
+export async function hideAlbum(app, album) {
+  await api.patch(`/api/albums/${album.id}`, { hidden: true });
+  console.log(album.hidden);
+  app.refresh();
+}
+
+export async function showAlbum(app, album) {
+  await api.patch(`/api/albums/${album.id}`, { hidden: false });
+  console.log(album.hidden);
+  app.refresh();
+}
+
 export async function deleteAlbum(app, album) {
   const confirmed = await confirmBox({
     title: 'Delete this album?',
